@@ -1,0 +1,210 @@
+.timeline {
+  position: relative;
+  max-width: 800px;
+  min-width: 360px;
+  height: 90vh;
+  margin: 0 auto;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.timeline_posts {
+  max-width: 745px;
+  margin-left: 55px;
+  padding: 0;
+}
+
+.timeline:has(.post)::before {
+  content: '';
+  position: absolute;
+  top: 45px;
+  left: 12px;
+  width: 18px;
+  height: 100%;
+  border: 1px solid black;
+  border-radius: 10px;
+  background-color: white;
+  box-sizing: border-box;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.timeline.visible:has(.post)::before {
+  opacity: 1;
+}
+
+.timeline_controls {
+  position: fixed;
+  bottom: 50px;
+  display: flex;
+  align-items: flex-end;
+  padding: 10px 0 10px;
+  border: 1px solid black;
+  background-color: white;
+  z-index: 1;
+}
+
+.timeline_input-text {
+  width: calc(100% - 90px);
+  min-height: 30px;
+  max-height: 150px;
+  margin-right: 10px;
+  padding: 0 5px 0 10px;
+  box-sizing: border-box;
+  font-size: 16px;
+  resize: none;
+  transition: height 0.2s ease;
+  border: none;
+}
+
+.timeline_input-text:focus-visible {
+  outline: none;
+}
+
+.timeline_audio-button {
+  background-image: url('../img/microphone.ico');
+}
+
+.timeline_video-button {
+  background-image: url('../img/videocamera.ico');
+}
+
+.timeline_audio-button,
+.timeline_video-button {
+  width: 30px;
+  height: 30px;
+  margin-right: 10px;
+  margin-bottom: 5px;
+  border: 1px solid black;
+  border-radius: 100%;
+  background-color: transparent;
+  box-sizing: border-box;
+  cursor: pointer;
+
+  background-size: 20px;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.post {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 100px;
+  grid-template-rows: 1fr 30px;
+  gap: 10px 5px;
+  padding: 15px;
+  border: 1px solid black;
+  border-radius: 20px;
+  margin-bottom: 20px;
+
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.post.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.post::before {
+  content: '';
+  position: absolute;
+  top: 20px;
+  left: -50px;
+  width: 30px;
+  height: 30px;
+  border: 1px solid black;
+  border-radius: 100%;
+  background-color: white;
+  box-sizing: border-box;
+  z-index: 1;
+}
+
+.post_content {
+  display: block;
+  font-size: 20px;
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+
+.post--text .post_content {
+  margin: 5px 0;
+}
+
+.post_timestamp {
+  font-size: 14px;
+}
+
+.modal-geolocation {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  background-color: rgba(221, 221, 221, 0.6);
+}
+
+.modal_box {
+  width: 400px;
+  height: min-content;
+  padding: 15px;
+  border: 1px solid black;
+  border-radius: 20px;
+  background-color:white;
+  font-size: 18px;
+}
+
+.modal-geolocation_title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 400;
+}
+
+.modal-geolocation_input {
+  margin-top: 10px;
+  margin-bottom: 10px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 5px 10px;
+  border: 1px solid black;
+}
+
+.modal-geolocation_buttons {
+  display: flex;
+  justify-content: end;
+}
+
+.modal-geolocation_button-cancel,
+.modal-geolocation_button-ok {
+  padding: 10px;
+  background-color: white;
+  border: 1px solid black;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.modal-geolocation_button-cancel {
+  margin-right: 5px;
+}
+
+.modal-geolocation_error-message {
+  width: 100%;
+  margin-bottom: 10px;
+  font-size: 14px;
+  color: red;
+
+  transform: scale(0);
+  opacity: 0;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.modal-geolocation_error-message.visible {
+  transform: scale(1);
+  opacity: 1;
+}
