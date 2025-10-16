@@ -1,6 +1,6 @@
 export function validateCoordinates(value) {
     const cleaned = value.trim().replace(/^\[|\]$/g, '');
-    const coordPattern = /^\s*(-?\d{1,2}(?:\.\d+)?)\s*,\s*(-?\d{1,3}(?:\.\d+)?)\s*$/;
+    const coordPattern = /^\s*(-?\d{1,3}(?:\.\d+)?)\s*,\s*(-?\d{1,3}(?:\.\d+)?)\s*$/;
 
     const match = cleaned.match(coordPattern);
     if (!match) {
