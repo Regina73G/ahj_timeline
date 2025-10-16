@@ -1,5 +1,3 @@
-Шаблон с Webpack, jest, lint
+[![AHJ](https://github.com/Regina73G/ahj_timeline/actions/workflows/web.yml/badge.svg)](https://github.com/Regina73G/ahj_timeline/actions/workflows/web.yml)
 
-[![AHJ](https://github.com/Regina73G/.../actions/workflows/web.yml/badge.svg)](https://github.com/Regina73G/.../actions/workflows/web.yml)
-
-[Github Pages](https://regina73g.github.io/.../)
+[Github Pages](https://regina73g.github.io/ahj_timeline/)
